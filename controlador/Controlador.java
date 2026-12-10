@@ -88,6 +88,9 @@ public class Controlador {
         if (!modelo.esMayorDeEdad(nacimiento)) {
             throw new SolicitudRechazadaException("Rechazado por no ser mayor de edad (mínimo " + ClienteModelo.EDAD_MINIMA + " años).");
         }
+        if (modelo.superaEdadMaxima(nacimiento)) {
+            throw new SolicitudRechazadaException("Rechazado por superar la edad máxima (" + ClienteModelo.EDAD_MAXIMA + " años).");
+        }
 
         String[] textos = {s1, s2, s3};
         double[] sal = new double[3];
@@ -110,4 +113,5 @@ public class Controlador {
         modelo.guardar(nombreLimpio, fecha.trim(), profesion.trim(), promedio);
         return promedio;
     }
+}
 }
